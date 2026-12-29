@@ -1,0 +1,24 @@
+
+# Data processing
+numpy
+pandas
+scipy
+
+# Data visualisation
+matplotlib
+seaborn
+plotly
+
+# Machine learning
+scikit-learn
+
+# Reinforcement learning environment
+gymnasium
+
+# Dashboard
+streamlit
+
+# Development and testing
+jupyter
+ipykernel
+pytest
