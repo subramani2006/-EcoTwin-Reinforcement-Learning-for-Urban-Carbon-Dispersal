@@ -22,3 +22,7 @@ streamlit
 jupyter
 ipykernel
 pytest
+
+# Scientific data formats
+xarray
+netCDF4
