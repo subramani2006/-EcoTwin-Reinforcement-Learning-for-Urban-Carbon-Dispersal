@@ -98,3 +98,108 @@ for temperature and wind-related variables.
 
 Its suitability and spatial alignment
 will be investigated separately.
+
+
+## 10. Exploratory Data Analysis
+
+### Daily Emissions Analysis
+
+- Number of daily observations: 365
+- Mean daily spatial average: 0.861534 tonnes
+- Standard deviation: 0.086084 tonnes
+- Minimum daily spatial average: 0.597878 tonnes
+- Maximum daily spatial average: 0.998453 tonnes
+- Highest average emission date: 27 December 2021
+- Lowest average emission date: 5 September 2021
+
+### Spatial Emissions Analysis
+
+- Valid grid cells analysed: 1,391
+- Mean spatial average: 0.861534 tonnes
+- Minimum grid-cell average: 0.004047 tonnes
+- Maximum grid-cell average: 2.535012 tonnes
+
+### Outlier Analysis
+
+The Interquartile Range (IQR) method was applied
+to the average emissions of the 1,391 valid grid cells.
+
+- Q1: 0.387397
+- Q3: 1.274745
+- IQR: 0.887349
+- Lower boundary: -0.943627
+- Upper boundary: 2.605769
+- Potential outliers detected: 0
+
+No spatial-average outliers were detected using
+the selected IQR method. This does not establish
+that individual daily observations contain no outliers.
+
+## 11. Data Preprocessing
+
+The original NetCDF dataset was processed using
+Python and xarray.
+
+### Preprocessing Steps
+
+1. Loaded the original Jaipur CO2 dataset.
+2. Counted valid daily observations for each grid cell.
+3. Selected grid cells containing all 365 daily observations.
+4. Excluded grid cells with no valid observations.
+5. Converted the selected data into tabular format.
+6. Saved the processed dataset as a CSV file.
+
+### Processed Dataset
+
+File: jaipur_co2_complete.csv
+
+Location: data/processed/
+
+Rows: 507,715
+
+Columns: 4
+
+Columns:
+- time
+- lat
+- lon
+- co2
+
+Complete grid cells: 1,391
+
+Days: 365
+
+Missing values: 0
+
+Duplicate records: 0
+
+## 12. Processed Dataset Validation
+
+The saved CSV file was independently reopened
+and validated using Python and Pandas.
+
+Validation results:
+
+- Total records: 507,715
+- Unique dates: 365
+- Unique grid cells: 1,391
+- Missing values: 0
+- Duplicate records: 0
+- Minimum records per day: 1,391
+- Maximum records per day: 1,391
+
+All implemented validation checks passed.
+
+## 13. Preprocessing Decision
+
+Only grid cells with complete daily observations
+were retained for the initial EcoTwin dataset.
+
+Missing observations were not replaced with zero
+or artificially generated values.
+
+The original NetCDF dataset was preserved
+in its raw data directory.
+
+The processed CSV will serve as the initial
+emissions input for the Urban Digital Twin.
